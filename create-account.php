@@ -8,7 +8,10 @@ $date = date('Y-m-d');
 $_SESSION["date"] = $date;
 
 include("connection.php");
+<<<<<<< HEAD
 include("email_helper.php");
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
 
 $error = ""; // Initialize error variable
 
@@ -20,6 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sex = $_SESSION['personal']['sex'] ?? '';
     $age = $_SESSION['personal']['age'] ?? 0;
 
+<<<<<<< HEAD
+=======
+    // Construct the full name
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     $nameParts = array_filter([$fname, $mname, $lname, $suffix]);
     $name = implode(" ", $nameParts);
     
@@ -27,18 +34,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     $dob = $_SESSION['personal']['dob'] ?? '';
     $email = $_POST['newemail'] ?? '';
+<<<<<<< HEAD
     $tele = $_POST['full_tele'] ?? '';
+=======
+    $tele = $_POST['full_tele'] ?? ''; // Use the hidden field for the full number
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     $newpassword = $_POST['newpassword'] ?? '';
     $cpassword = $_POST['cpassword'] ?? '';
     
     if ($newpassword == $cpassword) {
+<<<<<<< HEAD
+=======
+        // Hash the password
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
         $hashed_password = password_hash($newpassword, PASSWORD_DEFAULT);
 
         $sqlmain = "SELECT * FROM webuser WHERE email=?";
         $stmt = $database->prepare($sqlmain);
+<<<<<<< HEAD
         if ($stmt === false) {
             die("Prepare failed: " . $database->error);
         }
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -46,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($result->num_rows == 1) {
             $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Already have an account for this Email address.</label>';
         } else {
+<<<<<<< HEAD
             $verificationCode = sprintf("%06d", mt_rand(100000, 999999));
             $codeExpiry = date('Y-m-d H:i:s', strtotime('+100 seconds'));
 
@@ -77,6 +96,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
         $stmt->close();
+=======
+            // Insert into patient table
+            $sql_patient = "INSERT INTO patient (pemail, pname, ppassword, pclientid, pdob, ptel, psex, age) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            $stmt_patient = $database->prepare($sql_patient);
+            $stmt_patient->bind_param("sssssssi", $email, $name, $hashed_password, $clientId, $dob, $tele, $sex, $age);
+            $stmt_patient->execute();
+
+            // Insert into webuser table
+            $sql_webuser = "INSERT INTO webuser (email, usertype) VALUES (?, 'p')";
+            $stmt_webuser = $database->prepare($sql_webuser);
+            $stmt_webuser->bind_param("s", $email);
+            $stmt_webuser->execute();
+
+            $_SESSION["user"] = $email;
+            $_SESSION["usertype"] = "p";
+            $_SESSION["username"] = $fname;
+
+            header('Location: login.php');
+            exit;
+        }
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     } else {
         $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Password Confirmation Error! Reconfirm Password</label>';
     }
@@ -106,7 +146,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         function validateCreateAccountForm() {
             let email = document.forms["createAccountForm"]["newemail"].value;
+<<<<<<< HEAD
             let tele = iti.getNumber();
+=======
+            let tele = iti.getNumber(); // Get full international number
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
             let newpassword = document.forms["createAccountForm"]["newpassword"].value;
             let cpassword = document.forms["createAccountForm"]["cpassword"].value;
 
@@ -129,6 +173,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 document.getElementById("teleError").innerText = "Please enter a valid mobile number.";
                 valid = false;
             } else {
+<<<<<<< HEAD
+=======
+                // Update the hidden field with the full number
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 document.getElementById("full_tele").value = tele;
             }
 
@@ -176,6 +224,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             const passwordInput = document.querySelector('input[name="newpassword"]');
             const cpasswordInput = document.querySelector('input[name="cpassword"]');
 
+<<<<<<< HEAD
+=======
+            // Initialize intl-tel-input
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
             iti = window.intlTelInput(teleInput, {
                 separateDialCode: true,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
@@ -241,6 +293,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             });
         }
 
+<<<<<<< HEAD
         function togglePasswords() {
             const newPasswordField = document.getElementById("newpassword");
             const confirmPasswordField = document.getElementById("cpassword");
@@ -249,6 +302,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             confirmPasswordField.type = checkbox.checked ? "text" : "password";
         }
 
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
         document.addEventListener('DOMContentLoaded', realTimeValidation);
     </script>
 </head>
@@ -283,7 +338,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <tr>
                 <td class="label-td" colspan="2">
                     <input type="tel" name="tele" class="input-text" placeholder="Mobile Number" required>
+<<<<<<< HEAD
                     <input type="hidden" name="full_tele" id="full_tele">
+=======
+                    <input type="hidden" name="full_tele" id="full_tele"> <!-- Hidden field for full number -->
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                     <br>
                     <span id="teleError" style="color:red;"></span>
                 </td>
@@ -295,7 +354,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </tr>
             <tr>
                 <td class="label-td" colspan="2">
+<<<<<<< HEAD
                     <input type="password" name="newpassword" id="newpassword" class="input-text" placeholder="New Password" required>
+=======
+                    <input type="password" name="newpassword" class="input-text" placeholder="New Password" required>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                     <br>
                     <span id="passwordError" style="color:red;"></span>
                 </td>
@@ -307,11 +370,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </tr>
             <tr>
                 <td class="label-td" colspan="2">
+<<<<<<< HEAD
                     <input type="password" name="cpassword" id="cpassword" class="input-text" placeholder="Confirm Password" required>
                     <br>
                     <label>
                         <input type="checkbox" id="showPasswords" onclick="togglePasswords()"> Show Passwords
                     </label>
+=======
+                    <input type="password" name="cpassword" class="input-text" placeholder="Confirm Password" required>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                     <br>
                     <span id="cpasswordError" style="color:red;"></span>
                 </td>

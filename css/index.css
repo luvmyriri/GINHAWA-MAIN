@@ -18,14 +18,21 @@ html, body {
     background-attachment: fixed;
     max-height: 100vh;
     height: 100vh;
+<<<<<<< HEAD
     align-items: center;
     text-align: center;
     justify-content: center;
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
 }
 
 table {
     width: 100%;
+<<<<<<< HEAD
     margin: auto;
+=======
+    padding-top: 5px;
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
 }
 
 .heading-text {
@@ -36,7 +43,10 @@ table {
     margin-top: 15%;
     text-align: center;
     margin-bottom: 0;
+<<<<<<< HEAD
     display: block;
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
 }
 
 .sub-text2 {
@@ -81,8 +91,12 @@ table {
 .footer-hashen {
     position: absolute;
     bottom: 0;
+<<<<<<< HEAD
     left: 44%;
     text-align: center;
+=======
+    left: 45%;
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     font-size: 13px;
     animation: transitionIn-Y-over 0.5s;
 }

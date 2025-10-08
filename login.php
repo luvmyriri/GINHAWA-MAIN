@@ -12,6 +12,7 @@
 </head>
 <body>
     <?php
+<<<<<<< HEAD
     session_start();
     date_default_timezone_set('Asia/Manila'); // Set timezone at the start
 
@@ -120,6 +121,30 @@
         $email = $_POST['useremail'];
         $password = $_POST['userpassword'];
 
+=======
+    // Start session
+    session_start();
+
+    // Unset session variables
+    $_SESSION["user"] = "";
+    $_SESSION["usertype"] = "";
+
+    // Set the timezone
+    date_default_timezone_set('Asia/Kolkata');
+    $date = date('Y-m-d');
+    $_SESSION["date"] = $date;
+
+    // Import database connection
+    include("connection.php");
+
+    $error = '<label for="promter" class="form-label">&nbsp;</label>';
+
+    if ($_POST) {
+        $email = $_POST['useremail'];
+        $password = $_POST['userpassword'];
+
+        // Check if the email exists in webuser table
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
         $stmt = $database->prepare("SELECT * FROM webuser WHERE email = ?");
         $stmt->bind_param("s", $email);
         $stmt->execute();
@@ -130,10 +155,15 @@
             $utype = $user['usertype'];
 
             if ($utype == 'p') {
+<<<<<<< HEAD
+=======
+                // Patient login
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 $stmt = $database->prepare("SELECT * FROM patient WHERE pemail = ?");
                 $stmt->bind_param("s", $email);
                 $stmt->execute();
                 $checker = $stmt->get_result();
+<<<<<<< HEAD
                 $patient = $checker->fetch_assoc();
 
                 if ($checker->num_rows == 1) {
@@ -154,10 +184,30 @@
                     }
                 }
             } elseif ($utype == 'a') {
+=======
+
+                if ($checker->num_rows == 1) {
+                    $patient = $checker->fetch_assoc();
+                    if (password_verify($password, $patient['ppassword'])) {
+                        $_SESSION['user'] = $email;
+                        $_SESSION['usertype'] = 'p';
+                        header('location: patient/index.php');
+                        exit;
+                    } else {
+                        $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Invalid password</label>';
+                    }
+                } else {
+                    $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Patient account not found</label>';
+                }
+
+            } elseif ($utype == 'a') {
+                // Admin login
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 $stmt = $database->prepare("SELECT * FROM admin WHERE aemail = ?");
                 $stmt->bind_param("s", $email);
                 $stmt->execute();
                 $checker = $stmt->get_result();
+<<<<<<< HEAD
                 $admin = $checker->fetch_assoc();
 
                 if ($checker->num_rows == 1 && password_verify($password, $admin['apassword'])) {
@@ -169,10 +219,30 @@
                     $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Invalid credentials</label>';
                 }
             } elseif ($utype == 'd') {
+=======
+
+                if ($checker->num_rows == 1) {
+                    $admin = $checker->fetch_assoc();
+                    if (password_verify($password, $admin['apassword'])) {
+                        $_SESSION['user'] = $email;
+                        $_SESSION['usertype'] = 'a';
+                        header('location: admin/index.php');
+                        exit;
+                    } else {
+                        $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Invalid password</label>';
+                    }
+                } else {
+                    $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Admin account not found</label>';
+                }
+
+            } elseif ($utype == 'd') {
+                // Doctor login
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 $stmt = $database->prepare("SELECT * FROM doctor WHERE docemail = ?");
                 $stmt->bind_param("s", $email);
                 $stmt->execute();
                 $checker = $stmt->get_result();
+<<<<<<< HEAD
                 $doctor = $checker->fetch_assoc();
 
                 if ($checker->num_rows == 1 && password_verify($password, $doctor['docpassword'])) {
@@ -191,6 +261,21 @@
                     exit();
                 } else {
                     $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Invalid credentials</label>';
+=======
+
+                if ($checker->num_rows == 1) {
+                    $doctor = $checker->fetch_assoc();
+                    if (password_verify($password, $doctor['docpassword'])) {
+                        $_SESSION['user'] = $email;
+                        $_SESSION['usertype'] = 'd';
+                        header('location: doctor/index.php');
+                        exit;
+                    } else {
+                        $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Invalid password</label>';
+                    }
+                } else {
+                    $error = '<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Doctor account not found</label>';
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 }
             }
         } else {
@@ -198,7 +283,10 @@
         }
 
         $stmt->close();
+<<<<<<< HEAD
         $database->close();
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     }
     ?>
 
@@ -234,11 +322,15 @@
                 </tr>
                 <tr>
                     <td class="label-td">
+<<<<<<< HEAD
                         <input type="password" name="userpassword" id="userpassword" class="input-text" placeholder="Password" required>
                         <br>
                         <label>
                             <input type="checkbox" id="showPassword" onclick="togglePassword('userpassword')"> Show Password
                         </label>
+=======
+                        <input type="password" name="userpassword" class="input-text" placeholder="Password" required>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                     </td>
                 </tr>
                 <tr>
@@ -251,6 +343,7 @@
                         <input type="submit" value="Login" class="login-btn btn-primary btn">
                     </td>
                 </tr>
+<<<<<<< HEAD
                 <tr>
                     <td>
                         <br>
@@ -264,6 +357,8 @@
                         <a href="forgot-password.php" class="hover-link1 non-style-link">Reset Password</a>
                     </td>
                 </tr>
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
             </div>
             <tr>
                 <td>
@@ -277,6 +372,7 @@
         </table>
     </div>
     </center>
+<<<<<<< HEAD
 
     <script>
         function togglePassword(fieldId) {
@@ -285,5 +381,7 @@
             passwordField.type = checkbox.checked ? "text" : "password";
         }
     </script>
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
 </body>
 </html>

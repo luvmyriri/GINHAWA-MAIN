@@ -12,6 +12,7 @@
     <style>
         .popup { animation: transitionIn-Y-bottom 0.5s; }
         .sub-table { animation: transitionIn-Y-bottom 0.5s; }
+<<<<<<< HEAD
         .dropdown-container {
             float: right;
             margin-right: 45px;
@@ -55,12 +56,15 @@
         .btn-unarchive:hover {
             color: #44ff44;
         }
+=======
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     </style>
 </head>
 <body>
     <?php
     session_start();
 
+<<<<<<< HEAD
     // Check if user session exists
     if (isset($_SESSION["user"])) {
         // Include database connection
@@ -123,6 +127,18 @@
     }
 
     $filter = isset($_GET['filter']) ? $_GET['filter'] : 'active'; // Default to active patients
+=======
+    if (isset($_SESSION["user"])) {
+        if (empty($_SESSION["user"]) || $_SESSION['usertype'] != 'a') {
+            header("location: ../login.php");
+        }
+    } else {
+        header("location: ../login.php");
+    }
+
+    // Import database
+    include("../connection.php");
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     ?>
 
     <div class="container">
@@ -186,7 +202,11 @@
                             <input type="search" name="search" class="input-text header-searchbar" placeholder="Search Patient name or Email" list="patient">  
                             <?php
                             echo '<datalist id="patient">';
+<<<<<<< HEAD
                             $list11 = $database->query("SELECT pname, pemail FROM patient WHERE archived = 0;");
+=======
+                            $list11 = $database->query("SELECT pname, pemail FROM patient;");
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                             for ($y = 0; $y < $list11->num_rows; $y++) {
                                 $row00 = $list11->fetch_assoc();
                                 $d = $row00["pname"];
@@ -215,17 +235,22 @@
                 </tr>
                 <tr>
                     <td colspan="4" style="padding-top:10px;">
+<<<<<<< HEAD
                         <div class="dropdown-container">
                             <select class="dropdown-select" onchange="window.location.href='?filter='+this.value">
                                 <option value="active" <?php echo $filter == 'active' ? 'selected' : ''; ?>>Active Patients</option>
                                 <option value="archived" <?php echo $filter == 'archived' ? 'selected' : ''; ?>>Archived Patients</option>
                             </select>
                         </div>
+=======
+                        <p class="heading-main12" style="margin-left:45px;font-size:18px;color:rgb(49,49,49)">All Patients (<?php echo $list11->num_rows; ?>)</p>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                     </td>
                 </tr>
                 <?php
                 if ($_POST) {
                     $keyword = $_POST["search"];
+<<<<<<< HEAD
                     $sqlmain = "SELECT * FROM patient WHERE (pemail='$keyword' OR pname='$keyword' OR pname LIKE '$keyword%' OR pname LIKE '%$keyword' OR pname LIKE '%$keyword%') AND archived=" . ($filter == 'archived' ? 1 : 0);
                 } else {
                     $sqlmain = "SELECT * FROM patient WHERE archived=" . ($filter == 'archived' ? 1 : 0) . " ORDER BY pid DESC";
@@ -240,6 +265,14 @@
                     </td>
                 </tr>
                 <tr>
+=======
+                    $sqlmain = "SELECT * FROM patient WHERE pemail='$keyword' OR pname='$keyword' OR pname LIKE '$keyword%' OR pname LIKE '%$keyword' OR pname LIKE '%$keyword%'";
+                } else {
+                    $sqlmain = "SELECT * FROM patient ORDER BY pid DESC";
+                }
+                ?>
+                <tr>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                     <td colspan="4">
                         <center>
                             <div class="abc scroll">
@@ -258,6 +291,10 @@
                                     </thead>
                                     <tbody>
                                         <?php
+<<<<<<< HEAD
+=======
+                                        $result = $database->query($sqlmain);
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                         if ($result->num_rows == 0) {
                                             echo '<tr>
                                                 <td colspan="8">
@@ -265,8 +302,13 @@
                                                     <center>
                                                         <img src="../img/notfound.svg" width="25%">
                                                         <br>
+<<<<<<< HEAD
                                                         <p class="heading-main12" style="margin-left:45px;font-size:20px;color:rgb(49,49,49)">No ' . ($filter == 'archived' ? 'archived' : 'active') . ' patients found!</p>
                                                         <a class="non-style-link" href="patient.php"><button class="login-btn btn-primary-soft btn" style="display:flex;justify-content:center;align-items:center;margin-left:20px;"> Show all Patients </button></a>
+=======
+                                                        <p class="heading-main12" style="margin-left:45px;font-size:20px;color:rgb(49,49,49)">We couldn\'t find anything related to your keywords!</p>
+                                                        <a class="non-style-link" href="patient.php"><button class="login-btn btn-primary-soft btn" style="display:flex;justify-content:center;align-items:center;margin-left:20px;">&nbsp;Show all Patients&nbsp;</button></a>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                                     </center>
                                                     <br><br><br><br>
                                                 </td>
@@ -278,12 +320,19 @@
                                                 $name = $row["pname"];
                                                 $email = $row["pemail"];
                                                 $clientid = $row["pclientid"];
+<<<<<<< HEAD
                                                 $dob = $row["pdob"] ?? 'N/A';
                                                 $tel = $row["ptel"] ?? 'N/A';
                                                 $age = $row["age"] ?? 'N/A';
                                                 $sex = $row["psex"] ?? 'N/A';
                                                 $archived = $row["archived"];
                                                 
+=======
+                                                $dob = $row["pdob"];
+                                                $tel = $row["ptel"];
+                                                $age = $row["age"];
+                                                $sex = $row["psex"];
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                                 echo '<tr>
                                                     <td>' . substr($name, 0, 35) . '</td>
                                                     <td>' . substr($clientid, 0, 12) . '</td>
@@ -293,6 +342,7 @@
                                                     <td>' . $age . '</td>
                                                     <td>' . $sex . '</td>
                                                     <td>
+<<<<<<< HEAD
                                                         <div style="display:flex;justify-content:center;gap:10px;">
                                                             <a href="?action=view&id=' . $pid . '" class="non-style-link"><button class="btn-primary-soft btn button-icon btn-view" style="padding-left:40px;padding-top:12px;padding-bottom:12px;margin-top:10px;"><font class="tn-in-text">View</font></button></a>';
                                                 if ($archived == 0) {
@@ -301,6 +351,11 @@
                                                     echo '<a href="?unarchive_id=' . $pid . '" class="non-style-link"><button class="btn-unarchive btn button-icon"><span style="font-size:24px;">📤</span></button></a>';
                                                 }
                                                 echo '</div>
+=======
+                                                        <div style="display:flex;justify-content:center;">
+                                                            <a href="?action=view&id=' . $pid . '" class="non-style-link"><button class="btn-primary-soft btn button-icon btn-view" style="padding-left:40px;padding-top:12px;padding-bottom:12px;margin-top:10px;"><font class="tn-in-text">View</font></button></a>
+                                                        </div>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                                     </td>
                                                 </tr>';
                                             }
@@ -317,18 +372,31 @@
     </div>
 
     <?php 
+<<<<<<< HEAD
     if ($_GET && isset($_GET["action"]) && $_GET["action"] == "view") {
         $id = $_GET["id"];
+=======
+    if ($_GET) {
+        $id = $_GET["id"];
+        $action = $_GET["action"];
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
         $sqlmain = "SELECT * FROM patient WHERE pid='$id'";
         $result = $database->query($sqlmain);
         $row = $result->fetch_assoc();
         $name = $row["pname"];
         $email = $row["pemail"];
         $clientid = $row["pclientid"];
+<<<<<<< HEAD
         $dob = $row["pdob"] ?? 'N/A';
         $tele = $row["ptel"] ?? 'N/A';
         $age = $row["age"] ?? 'N/A';
         $sex = $row["psex"] ?? 'N/A';
+=======
+        $dob = $row["pdob"];
+        $tele = $row["ptel"];
+        $age = $row["age"];
+        $sex = $row["psex"];
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
 
         echo '
         <div id="popup1" class="overlay">

@@ -17,6 +17,7 @@
         .sub-table{
             animation: transitionIn-Y-bottom 0.5s;
         }
+<<<<<<< HEAD
         .notification-bell { 
             position: relative; 
             display: inline-block; 
@@ -85,18 +86,40 @@
 </head>
 <body>
     <?php
+=======
+</style>
+</head>
+<body>
+    <?php
+
+    //learn from w3schools.com
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     session_start();
 
     if(isset($_SESSION["user"])){
         if(($_SESSION["user"])=="" or $_SESSION['usertype']!='a'){
             header("location: ../login.php");
         }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     }else{
         header("location: ../login.php");
     }
     
+<<<<<<< HEAD
     //import database
     include("../connection.php");
+=======
+    
+
+    //import database
+    include("../connection.php");
+
+    
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     ?>
     <div class="container">
         <div class="menu">
@@ -120,6 +143,10 @@
                             </tr>
                     </table>
                     </td>
+<<<<<<< HEAD
+=======
+                
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-dashbord" >
@@ -146,6 +173,10 @@
                         <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Patients</p></a></div>
                     </td>
                 </tr>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
             </table>
         </div>
         <div class="dash-body">
@@ -155,7 +186,12 @@
                     <a href="schedule.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
                     </td>
                     <td>
+<<<<<<< HEAD
                         <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Schedule Manager</p>
+=======
+                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Shedule Manager</p>
+                                           
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                     </td>
                     <td width="15%">
                         <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
@@ -163,6 +199,7 @@
                         </p>
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php 
+<<<<<<< HEAD
                             date_default_timezone_set('Asia/Kolkata');
                             $today = date('Y-m-d');
                             echo $today;
@@ -213,6 +250,26 @@
                         </a>
                     </td>
                 </tr>
+=======
+
+                        date_default_timezone_set('Asia/Kolkata');
+
+                        $today = date('Y-m-d');
+                        echo $today;
+
+                        $list110 = $database->query("select  * from  schedule;");
+
+                        ?>
+                        </p>
+                    </td>
+                    <td width="10%">
+                        <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
+                    </td>
+
+
+                </tr>
+               
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 <tr>
                     <td colspan="4" >
                         <div style="display: flex;margin-top: 40px;">
@@ -224,8 +281,15 @@
                 </tr>
                 <tr>
                     <td colspan="4" style="padding-top:10px;width: 100%;" >
+<<<<<<< HEAD
                         <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">All Sessions (<?php echo $list110->num_rows; ?>)</p>
                     </td>
+=======
+                    
+                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">All Sessions (<?php echo $list110->num_rows; ?>)</p>
+                    </td>
+                    
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 </tr>
                 <tr>
                     <td colspan="4" style="padding-top:0px;width: 100%;" >
@@ -233,13 +297,23 @@
                         <table class="filter-container" border="0" >
                         <tr>
                            <td width="10%">
+<<<<<<< HEAD
+=======
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                            </td> 
                         <td width="5%" style="text-align: center;">
                         Date:
                         </td>
                         <td width="30%">
                         <form action="" method="post">
+<<<<<<< HEAD
                             <input type="date" name="sheduledate" id="date" class="input-text filter-container-items" style="margin: 0;width: 95%;">
+=======
+                            
+                            <input type="date" name="sheduledate" id="date" class="input-text filter-container-items" style="margin: 0;width: 95%;">
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         </td>
                         <td width="5%" style="text-align: center;">
                         Doctor:
@@ -247,21 +321,37 @@
                         <td width="30%">
                         <select name="docid" id="" class="box filter-container-items" style="width:90% ;height: 37px;margin: 0;" >
                             <option value="" disabled selected hidden>Choose Doctor Name from the list</option><br/>
+<<<<<<< HEAD
                             <?php 
                                 $list11 = $database->query("select * from doctor order by docname asc;");
+=======
+                                
+                            <?php 
+                            
+                                $list11 = $database->query("select  * from  doctor order by docname asc;");
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                 for ($y=0;$y<$list11->num_rows;$y++){
                                     $row00=$list11->fetch_assoc();
                                     $sn=$row00["docname"];
                                     $id00=$row00["docid"];
                                     echo "<option value=".$id00.">$sn</option><br/>";
                                 };
+<<<<<<< HEAD
                             ?>
+=======
+
+
+                                ?>
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         </select>
                     </td>
                     <td width="12%">
                         <input type="submit"  name="filter" value=" Filter" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
                         </form>
                     </td>
+<<<<<<< HEAD
                     </tr>
                             </table>
                         </center>
@@ -269,30 +359,75 @@
                 </tr>
                 <?php
                     if($_POST){
+=======
+
+                    </tr>
+                            </table>
+
+                        </center>
+                    </td>
+                    
+                </tr>
+                
+                <?php
+                    if($_POST){
+                        //print_r($_POST);
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         $sqlpt1="";
                         if(!empty($_POST["sheduledate"])){
                             $sheduledate=$_POST["sheduledate"];
                             $sqlpt1=" schedule.scheduledate='$sheduledate' ";
                         }
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         $sqlpt2="";
                         if(!empty($_POST["docid"])){
                             $docid=$_POST["docid"];
                             $sqlpt2=" doctor.docid=$docid ";
                         }
+<<<<<<< HEAD
+=======
+                        //echo $sqlpt2;
+                        //echo $sqlpt1;
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         $sqlmain= "select schedule.scheduleid,schedule.title,doctor.docname,schedule.scheduledate,schedule.scheduletime,schedule.nop from schedule inner join doctor on schedule.docid=doctor.docid ";
                         $sqllist=array($sqlpt1,$sqlpt2);
                         $sqlkeywords=array(" where "," and ");
                         $key2=0;
                         foreach($sqllist as $key){
+<<<<<<< HEAD
+=======
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                             if(!empty($key)){
                                 $sqlmain.=$sqlkeywords[$key2].$key;
                                 $key2++;
                             };
                         };
+<<<<<<< HEAD
                     }else{
                         $sqlmain= "select schedule.scheduleid,schedule.title,doctor.docname,schedule.scheduledate,schedule.scheduletime,schedule.nop from schedule inner join doctor on schedule.docid=doctor.docid  order by schedule.scheduledate desc";
                     }
                 ?>
+=======
+                        //echo $sqlmain;
+
+                        
+                        
+                        //
+                    }else{
+                        $sqlmain= "select schedule.scheduleid,schedule.title,doctor.docname,schedule.scheduledate,schedule.scheduletime,schedule.nop from schedule inner join doctor on schedule.docid=doctor.docid  order by schedule.scheduledate desc";
+
+                    }
+
+
+
+                ?>
+                  
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                 <tr>
                    <td colspan="4">
                        <center>
@@ -300,6 +435,7 @@
                         <table width="93%" class="sub-table scrolldown" border="0">
                         <thead>
                         <tr>
+<<<<<<< HEAD
                                 <th class="table-headin">Session Title</th>
                                 <th class="table-headin">Doctor</th>
                                 <th class="table-headin">Scheduled Date & Time</th>
@@ -310,20 +446,67 @@
                         <tbody>
                             <?php
                                 $result= $database->query($sqlmain);
+=======
+                                <th class="table-headin">
+                                    
+                                
+                                Session Title
+                                
+                                </th>
+                                
+                                <th class="table-headin">
+                                    Doctor
+                                </th>
+                                <th class="table-headin">
+                                    
+                                    Sheduled Date & Time
+                                    
+                                </th>
+                                <th class="table-headin">
+                                    
+                                Max num that can be booked
+                                    
+                                </th>
+                                
+                                <th class="table-headin">
+                                    
+                                    Events
+                                    
+                                </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <?php
+
+                                
+                                $result= $database->query($sqlmain);
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                 if($result->num_rows==0){
                                     echo '<tr>
                                     <td colspan="4">
                                     <br><br><br><br>
                                     <center>
                                     <img src="../img/notfound.svg" width="25%">
+<<<<<<< HEAD
                                     <br>
                                     <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We couldn\'t find anything related to your keywords!</p>
                                     <a class="non-style-link" href="schedule.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp;Show all Sessions&nbsp;</font></button>
+=======
+                                    
+                                    <br>
+                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We  couldnt find anything related to your keywords !</p>
+                                    <a class="non-style-link" href="schedule.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Sessions &nbsp;</font></button>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                     </a>
                                     </center>
                                     <br><br><br><br>
                                     </td>
                                     </tr>';
+<<<<<<< HEAD
+=======
+                                    
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                 }
                                 else{
                                 for ( $x=0; $x<$result->num_rows;$x++){
@@ -335,6 +518,7 @@
                                     $scheduletime=$row["scheduletime"];
                                     $nop=$row["nop"];
                                     echo '<tr>
+<<<<<<< HEAD
                                         <td>&nbsp;'.substr($title,0,30).'</td>
                                         <td>'.substr($docname,0,20).'</td>
                                         <td style="text-align:center;">'.substr($scheduledate,0,10).' '.substr($scheduletime,0,5).'</td>
@@ -343,38 +527,98 @@
                                         <div style="display:flex;justify-content: center;">
                                         <a href="?action=view&id='.$scheduleid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">View</font></button></a>
                                         &nbsp;&nbsp;
+=======
+                                        <td> &nbsp;'.
+                                        substr($title,0,30)
+                                        .'</td>
+                                        <td>
+                                        '.substr($docname,0,20).'
+                                        </td>
+                                        <td style="text-align:center;">
+                                            '.substr($scheduledate,0,10).' '.substr($scheduletime,0,5).'
+                                        </td>
+                                        <td style="text-align:center;">
+                                            '.$nop.'
+                                        </td>
+
+                                        <td>
+                                        <div style="display:flex;justify-content: center;">
+                                        
+                                        <a href="?action=view&id='.$scheduleid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">View</font></button></a>
+                                       &nbsp;&nbsp;&nbsp;
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                        <a href="?action=drop&id='.$scheduleid.'&name='.$title.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Remove</font></button></a>
                                         </div>
                                         </td>
                                     </tr>';
+<<<<<<< HEAD
                                 }
                             }
                             ?>
                             </tbody>
+=======
+                                    
+                                }
+                            }
+                                 
+                            ?>
+ 
+                            </tbody>
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         </table>
                         </div>
                         </center>
                    </td> 
                 </tr>
+<<<<<<< HEAD
+=======
+                       
+                        
+                        
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
             </table>
         </div>
     </div>
     <?php
+<<<<<<< HEAD
+=======
+    
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
     if($_GET){
         $id=$_GET["id"];
         $action=$_GET["action"];
         if($action=='add-session'){
+<<<<<<< HEAD
+=======
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
                     <center>
+<<<<<<< HEAD
                         <a class="close" href="schedule.php">×</a> 
+=======
+                    
+                    
+                        <a class="close" href="schedule.php">&times;</a> 
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         <div style="display: flex;justify-content: center;">
                         <div class="abc">
                         <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
                         <tr>
+<<<<<<< HEAD
                                 <td class="label-td" colspan="2"></td>
                             </tr>
+=======
+                                <td class="label-td" colspan="2">'.
+                                   ""
+                                
+                                .'</td>
+                            </tr>
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                             <tr>
                                 <td>
                                     <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Add New Session.</p><br>
@@ -392,6 +636,10 @@
                                 </td>
                             </tr>
                             <tr>
+<<<<<<< HEAD
+=======
+                                
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                 <td class="label-td" colspan="2">
                                     <label for="docid" class="form-label">Select Doctor: </label>
                                 </td>
@@ -400,13 +648,27 @@
                                 <td class="label-td" colspan="2">
                                     <select name="docid" id="" class="box" >
                                     <option value="" disabled selected hidden>Choose Doctor Name from the list</option><br/>';
+<<<<<<< HEAD
                                         $list11 = $database->query("select * from doctor order by docname asc;");
+=======
+                                        
+        
+                                        $list11 = $database->query("select  * from  doctor order by docname asc;");
+        
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                         for ($y=0;$y<$list11->num_rows;$y++){
                                             $row00=$list11->fetch_assoc();
                                             $sn=$row00["docname"];
                                             $id00=$row00["docid"];
                                             echo "<option value=".$id00.">$sn</option><br/>";
                                         };
+<<<<<<< HEAD
+=======
+        
+        
+        
+                                        
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         echo     '       </select><br><br>
                                 </td>
                             </tr>
@@ -440,12 +702,25 @@
                                     <input type="time" name="time" class="input-text" placeholder="Time" required><br>
                                 </td>
                             </tr>
+<<<<<<< HEAD
                             <tr>
                                 <td colspan="2">
                                     <input type="reset" value="Reset" class="login-btn btn-primary-soft btn" >&nbsp;&nbsp;&nbsp;&nbsp;
                                     <input type="submit" value="Place this Session" class="login-btn btn-primary btn" name="shedulesubmit">
                                 </td>
                             </tr>
+=======
+                           
+                            <tr>
+                                <td colspan="2">
+                                    <input type="reset" value="Reset" class="login-btn btn-primary-soft btn" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                
+                                    <input type="submit" value="Place this Session" class="login-btn btn-primary btn" name="shedulesubmit">
+                                </td>
+                
+                            </tr>
+                           
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                             </form>
                             </tr>
                         </table>
@@ -464,11 +739,21 @@
                     <center>
                     <br><br>
                         <h2>Session Placed.</h2>
+<<<<<<< HEAD
                         <a class="close" href="schedule.php">×</a>
                         <div class="content">
                         '.substr($titleget,0,40).' was scheduled.<br><br>
                         </div>
                         <div style="display: flex;justify-content: center;">
+=======
+                        <a class="close" href="schedule.php">&times;</a>
+                        <div class="content">
+                        '.substr($titleget,0,40).' was scheduled.<br><br>
+                            
+                        </div>
+                        <div style="display: flex;justify-content: center;">
+                        
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         <a href="schedule.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;OK&nbsp;&nbsp;</font></button></a>
                         <br><br><br><br>
                         </div>
@@ -483,13 +768,24 @@
                     <div class="popup">
                     <center>
                         <h2>Are you sure?</h2>
+<<<<<<< HEAD
                         <a class="close" href="schedule.php">×</a>
                         <div class="content">
                             You want to delete this record<br>('.substr($nameget,0,40).').
+=======
+                        <a class="close" href="schedule.php">&times;</a>
+                        <div class="content">
+                            You want to delete this record<br>('.substr($nameget,0,40).').
+                            
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         </div>
                         <div style="display: flex;justify-content: center;">
                         <a href="delete-session.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"<font class="tn-in-text">&nbsp;Yes&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
                         <a href="schedule.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;No&nbsp;&nbsp;</font></button></a>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         </div>
                     </center>
             </div>
@@ -504,7 +800,15 @@
             $title=$row["title"];
             $scheduledate=$row["scheduledate"];
             $scheduletime=$row["scheduletime"];
+<<<<<<< HEAD
             $nop=$row['nop'];
+=======
+            
+           
+            $nop=$row['nop'];
+
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
             $sqlmain12= "select * from appointment inner join patient on patient.pid=appointment.pid inner join schedule on schedule.scheduleid=appointment.scheduleid where schedule.scheduleid=$id;";
             $result12= $database->query($sqlmain12);
             echo '
@@ -512,17 +816,34 @@
                     <div class="popup" style="width: 70%;">
                     <center>
                         <h2></h2>
+<<<<<<< HEAD
                         <a class="close" href="schedule.php">×</a>
                         <div class="content">
                         </div>
                         <div class="abc scroll" style="display: flex;justify-content: center;">
                         <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
+=======
+                        <a class="close" href="schedule.php">&times;</a>
+                        <div class="content">
+                            
+                            
+                        </div>
+                        <div class="abc scroll" style="display: flex;justify-content: center;">
+                        <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
+                        
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                             <tr>
                                 <td>
                                     <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">View Details.</p><br><br>
                                 </td>
                             </tr>
+<<<<<<< HEAD
                             <tr>
+=======
+                            
+                            <tr>
+                                
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                 <td class="label-td" colspan="2">
                                     <label for="name" class="form-label">Session Title: </label>
                                 </td>
@@ -531,6 +852,10 @@
                                 <td class="label-td" colspan="2">
                                     '.$title.'<br><br>
                                 </td>
+<<<<<<< HEAD
+=======
+                                
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                             </tr>
                             <tr>
                                 <td class="label-td" colspan="2">
@@ -564,10 +889,19 @@
                             </tr>
                             <tr>
                                 <td class="label-td" colspan="2">
+<<<<<<< HEAD
                                     <label for="spec" class="form-label"><b>Patients that Already registered for this session:</b> ('.$result12->num_rows."/".$nop.')</label>
                                     <br><br>
                                 </td>
                             </tr>
+=======
+                                    <label for="spec" class="form-label"><b>Patients that Already registerd for this session:</b> ('.$result12->num_rows."/".$nop.')</label>
+                                    <br><br>
+                                </td>
+                            </tr>
+
+                            
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                             <tr>
                             <td colspan="4">
                                 <center>
@@ -575,6 +909,7 @@
                                  <table width="100%" class="sub-table scrolldown" border="0">
                                  <thead>
                                  <tr>   
+<<<<<<< HEAD
                                         <th class="table-headin">Patient ID</th>
                                         <th class="table-headin">Patient name</th>
                                         <th class="table-headin">Appointment number</th>
@@ -582,20 +917,58 @@
                                  </thead>
                                  <tbody>';
                                          $result= $database->query($sqlmain12);
+=======
+                                        <th class="table-headin">
+                                             Patient ID
+                                         </th>
+                                         <th class="table-headin">
+                                             Patient name
+                                         </th>
+                                         <th class="table-headin">
+                                             
+                                             Appointment number
+                                             
+                                         </th>
+                                        
+                                         
+                                         <th class="table-headin">
+                                             Patient Telephone
+                                         </th>
+                                         
+                                 </thead>
+                                 <tbody>';
+                                 
+                
+                
+                                         
+                                         $result= $database->query($sqlmain12);
+                
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                          if($result->num_rows==0){
                                              echo '<tr>
                                              <td colspan="7">
                                              <br><br><br><br>
                                              <center>
                                              <img src="../img/notfound.svg" width="25%">
+<<<<<<< HEAD
                                              <br>
                                              <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We couldn\'t find anything related to your keywords!</p>
                                              <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp;Show all Appointments&nbsp;</font></button>
+=======
+                                             
+                                             <br>
+                                             <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We  couldnt find anything related to your keywords !</p>
+                                             <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Appointments &nbsp;</font></button>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                              </a>
                                              </center>
                                              <br><br><br><br>
                                              </td>
                                              </tr>';
+<<<<<<< HEAD
+=======
+                                             
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                          }
                                          else{
                                          for ( $x=0; $x<$result->num_rows;$x++){
@@ -604,6 +977,7 @@
                                              $pid=$row["pid"];
                                              $pname=$row["pname"];
                                              $ptel=$row["ptel"];
+<<<<<<< HEAD
                                              echo '<tr style="text-align:center;">
                                                 <td>'.substr($pid,0,15).'</td>
                                                  <td style="font-weight:600;padding:25px">'.substr($pname,0,25).'</td>
@@ -613,11 +987,46 @@
                                          }
                                      }
                                     echo '</tbody>
+=======
+                                             
+                                             echo '<tr style="text-align:center;">
+                                                <td>
+                                                '.substr($pid,0,15).'
+                                                </td>
+                                                 <td style="font-weight:600;padding:25px">'.
+                                                 
+                                                 substr($pname,0,25)
+                                                 .'</td >
+                                                 <td style="text-align:center;font-size:23px;font-weight:500; color: var(--btnnicetext);">
+                                                 '.$apponum.'
+                                                 
+                                                 </td>
+                                                 <td>
+                                                 '.substr($ptel,0,25).'
+                                                 </td>
+                                                 
+                                                 
+                
+                                                 
+                                             </tr>';
+                                             
+                                         }
+                                     }
+                                          
+                                     
+                
+                                    echo '</tbody>
+                
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                                  </table>
                                  </div>
                                  </center>
                             </td> 
                          </tr>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
                         </table>
                         </div>
                     </center>
@@ -627,6 +1036,7 @@
             ';  
     }
 }
+<<<<<<< HEAD
     ?>
     </div>
     <script>
@@ -643,5 +1053,11 @@
         }
     });
     </script>
+=======
+        
+    ?>
+    </div>
+
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
 </body>
 </html>

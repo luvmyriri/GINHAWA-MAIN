@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php
 session_start();
 
@@ -43,3 +44,21 @@ session_destroy();
 header('Location: /Ginhawa/landing.html');
 exit;
 ?>
+=======
+<?php 
+
+	session_start();
+
+	$_SESSION = array();
+
+	if (isset($_COOKIE[session_name()])) {
+		setcookie(session_name(), '', time()-86400, '/');
+	}
+
+	session_destroy();
+
+	// redirecting the user to the login page
+	header('Location: /Ginhawa/landing.html?action=logout');
+
+ ?>
+>>>>>>> 72b1f7d1 (Updated commit of Ginhawa project)
